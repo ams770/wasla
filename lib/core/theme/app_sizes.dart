@@ -148,6 +148,22 @@ abstract final class AppSizes {
   static const double homeChatTileElevation = 0.0;
   static const double homeActiveSectionHeight = 110.0;
   static const double homeSelectedBorderWidth = 2.0;
+
+  // \u2500\u2500\u2500 Create Room Bottom Sheet \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+  static const double createRoomHandleWidth = 40.0;
+  static const double createRoomHandleHeight = 4.0;
+  static const double createRoomHandleRadius = 2.0;
+  static const double createRoomAccessTileRadius = 14.0;
+  static const double createRoomPasswordBoxRadius = 14.0;
+  static const double createRoomAccessIconSize = 22.0;
+  static const double createRoomStepDotSize = 8.0;
+  static const double createRoomStepDotActiveWidth = 24.0;
+  static const double createRoomStatusDotSize = 10.0;
+  static const double createRoomLinkBoxRadius = 12.0;
+  static const double createRoomCopyBtnRadius = 6.0;
+  static const double createRoomSectionSpacing = 20.0;
+  static const double createRoomSuccessIconSize = 72.0;
+  static const double createRoomSuccessGlyphSize = 36.0;
 }
 
 /// All typography size and weight tokens.

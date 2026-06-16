@@ -25,4 +25,9 @@ abstract final class AppConstants {
   static const int profileImageMaxDimension = 512;
   static const int profileImageQuality = 85;
   static const double countryPickerHeightFactor = 0.65;
+
+  // ─── Chat room creation ───────────────────────────────────────────────────
+  static const int chatPasswordLength = 8;
+  static const int chatRoomIdLength = 12;
+  static const String chatDeepLinkBase = 'https://wasla.app/chat/';
 }

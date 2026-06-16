@@ -17,7 +17,7 @@ void main() async {
     EasyLocalization(
       supportedLocales: LocalizationProvider.supportedLocales,
       path: LocalizationProvider.localizationFilesPath,
-      child: FireChat(),
+      child: WaslaApp(),
     ),
   );
 }

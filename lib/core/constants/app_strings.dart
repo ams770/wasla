@@ -73,6 +73,26 @@ abstract final class AppStrings {
   static String get homeHomeTab => 'home.home_tab'.tr();
   static String get homeSettingsTab => 'home.settings_tab'.tr();
 
+  // \u2500\u2500\u2500 Create Room Bottom Sheet \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+  static String get homeRoomTitleLabel => 'home.room_title_label'.tr();
+  static String get homeRoomTitlePlaceholder => 'home.room_title_placeholder'.tr();
+  static String get homeRoomTitleError => 'home.room_title_error'.tr();
+  static String get homeGeneratedPasswordLabel => 'home.generated_password_label'.tr();
+  static String get homeCopyPassword => 'home.copy_password'.tr();
+  static String get homePasswordCopied => 'home.password_copied'.tr();
+  static String get homeRoomReadyTitle => 'home.room_ready_title'.tr();
+  static String get homeRoomReadySubtitle => 'home.room_ready_subtitle'.tr();
+  static String get homeWaitingGuest => 'home.waiting_guest'.tr();
+  static String get homeGuestAccepted => 'home.guest_accepted'.tr();
+  static String get homeNewChatFab => 'home.new_chat_fab'.tr();
+  static String get homeInviteLinkLabel => 'home.invite_link_label'.tr();
+  static String get homeUseCustomPassword => 'home.use_custom_password'.tr();
+
+  // ─── Shared Phone Number Field ──────────────────────────────────────────
+  static String get phoneFieldSelectCountry => 'shared.phone_field.select_country'.tr();
+  static String get phoneFieldInvalidLength => 'shared.phone_field.invalid_length'.tr();
+  static String get phoneFieldRequired => 'shared.phone_field.required'.tr();
+
   // Figma Redesign Strings
   static const String appName = 'Wasla';
   static const String appTagline = 'Blazing fast messaging,\nsecured with your phone.';

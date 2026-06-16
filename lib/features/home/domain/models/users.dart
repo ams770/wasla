@@ -8,6 +8,6 @@ class AppUser {
     required this.id,
     required this.name,
     required this.profileUrl,
-    required this.characterId,
+    this.characterId,
   });
 }

@@ -9,18 +9,18 @@ import 'core/router/app_router.dart';
 import 'core/theme/theme_cubit.dart';
 import 'features/auth/presentation/cubit/auth_cubit.dart';
 
-class FireChat extends StatefulWidget {
-  FireChat._internal();
+class WaslaApp extends StatefulWidget {
+  const WaslaApp._internal();
 
-  static final FireChat _instance = FireChat._internal();
+  static final WaslaApp _instance = WaslaApp._internal();
 
-  factory FireChat() => _instance;
+  factory WaslaApp() => _instance;
 
   @override
-  State<FireChat> createState() => _FireChatState();
+  State<WaslaApp> createState() => _WaslaAppState();
 }
 
-class _FireChatState extends State<FireChat> {
+class _WaslaAppState extends State<WaslaApp> {
   @override
   void initState() {
     super.initState();

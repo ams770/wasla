@@ -4,24 +4,22 @@ import '../../../core/theme/app_sizes.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../shared/services/character_lookup_service.dart';
 import '../domain/helpers/home_demo_data.dart';
+import 'widgets/create_room_bottom_sheet.dart';
 import 'widgets/home_chat_tile.dart';
-import 'widgets/home_recents_list.dart';
-import 'widgets/home_search_bar.dart';
-import 'widgets/home_section_label.dart';
 
 /// Root scaffold for the Home (Messages) screen.
 ///
 /// Uses a [FutureBuilder] to warm up the [CharacterLookupService] cache before
 /// rendering avatar widgets. Once loaded the UI is a [CustomScrollView] that
 /// matches the attached design mockup.
-class HomeLayout extends StatefulWidget {
-  const HomeLayout({super.key});
+class HomeScreen extends StatefulWidget {
+  const HomeScreen({super.key});
 
   @override
-  State<HomeLayout> createState() => _HomeLayoutState();
+  State<HomeScreen> createState() => _HomeScreenState();
 }
 
-class _HomeLayoutState extends State<HomeLayout> {
+class _HomeScreenState extends State<HomeScreen> {
   late final Future<void> _charactersFuture;
 
   @override
@@ -38,6 +36,9 @@ class _HomeLayoutState extends State<HomeLayout> {
 
     return Scaffold(
       backgroundColor: colors.scaffoldBackground,
+      floatingActionButton: _NewChatFab(
+        onTap: () => _showCreateRoomSheet(context),
+      ),
       body: FutureBuilder<void>(
         future: _charactersFuture,
         builder: (context, snapshot) {
@@ -106,7 +107,66 @@ class _HomeLayoutState extends State<HomeLayout> {
   }
 }
 
-// ── Private helpers ──────────────────────────────────────────────────────────
+// ── Private helpers ─────────────────────────────────────────────────────────────────────────────
+
+void _showCreateRoomSheet(BuildContext context) {
+  showModalBottomSheet(
+    context: context,
+    isScrollControlled: true,
+    useSafeArea: true,
+    backgroundColor: Colors.transparent,
+    builder: (_) => const CreateRoomBottomSheet(),
+  );
+}
+
+class _NewChatFab extends StatelessWidget {
+  const _NewChatFab({required this.onTap});
+
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        height: AppSizes.floatNavHeight * 0.65,
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppSizes.internalPaddingLg,
+        ),
+        decoration: BoxDecoration(
+          color: colors.primary,
+          borderRadius: BorderRadius.circular(AppSizes.radiusFull),
+          boxShadow: [
+            BoxShadow(
+              color: colors.primary.withValues(alpha: 0.35),
+              blurRadius: AppSizes.floatNavShadowBlur,
+              offset: const Offset(0, AppSizes.xs),
+            ),
+          ],
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              Icons.add_rounded,
+              color: colors.textOnPrimary,
+              size: AppSizes.iconDefault,
+            ),
+            const SizedBox(width: AppSizes.xs),
+            Text(
+              AppStrings.homeNewChatFab,
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                color: colors.textOnPrimary,
+                fontWeight: AppTypography.semiBold,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
 
 class _TuneIconButton extends StatelessWidget {
   const _TuneIconButton({required this.onTap});

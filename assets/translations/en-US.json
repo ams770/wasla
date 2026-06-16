@@ -120,12 +120,32 @@
     "home_tab": "Chats",
     "settings_tab": "Settings",
     "currently_active": "Currently Active",
-    "recents": "Recents"
+    "recents": "Recents",
+    "room_title_label": "Room Name",
+    "room_title_placeholder": "e.g., Design Review 🎨",
+    "room_title_error": "Room name is required",
+    "generated_password_label": "Auto-generated passcode",
+    "copy_password": "Copy",
+    "password_copied": "Passcode copied!",
+    "room_ready_title": "Room Ready! 🎉",
+    "room_ready_subtitle": "Share the link to invite someone to your chat",
+    "waiting_guest": "Waiting for guest…",
+    "guest_accepted": "Guest joined! ✓",
+    "new_chat_fab": "New Chat",
+    "invite_link_label": "Invite Link",
+    "use_custom_password": "Use a custom passcode (optional)"
   },
   "common": {
     "go_back": "Go Back",
     "ok": "OK",
     "cancel": "Cancel",
     "delete": "Delete"
+  },
+  "shared": {
+    "phone_field": {
+      "select_country": "Country",
+      "invalid_length": "Enter a valid phone number",
+      "required": "Phone number is required"
+    }
   }
 }

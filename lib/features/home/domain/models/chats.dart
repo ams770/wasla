@@ -75,6 +75,7 @@ class ChatUser {
 
 class ChatRoom {
   final String id;
+  final String title;
   final String createdById;
   final ChatStatus status;
   final DateTime createdAt;
@@ -86,6 +87,7 @@ class ChatRoom {
 
   ChatRoom({
     required this.id,
+    required this.title,
     required this.createdById,
     required this.status,
     required this.createdAt,
@@ -98,6 +100,7 @@ class ChatRoom {
 
   ChatRoom copyWith({
     String? id,
+    String? title,
     String? createdById,
     ChatStatus? status,
     DateTime? createdAt,
@@ -109,6 +112,7 @@ class ChatRoom {
   }) {
     return ChatRoom(
       id: id ?? this.id,
+      title: title ?? this.title,
       createdById: createdById ?? this.createdById,
       status: status ?? this.status,
       createdAt: createdAt ?? this.createdAt,

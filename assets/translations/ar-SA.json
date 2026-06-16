@@ -120,12 +120,32 @@
     "home_tab": "المحادثات",
     "settings_tab": "الإعدادات",
     "currently_active": "نشطون الآن",
-    "recents": "الأخيرة"
+    "recents": "الأخيرة",
+    "room_title_label": "اسم الغرفة",
+    "room_title_placeholder": "مثال: مراجعة التصميم 🎨",
+    "room_title_error": "اسم الغرفة مطلوب",
+    "generated_password_label": "رمز مرور تلقائي",
+    "copy_password": "نسخ",
+    "password_copied": "تم نسخ الرمز!",
+    "room_ready_title": "الغرفة جاهزة! 🎉",
+    "room_ready_subtitle": "شارك الرابط لدعوة شخص ما إلى محادثتك",
+    "waiting_guest": "في انتظار الضيف…",
+    "guest_accepted": "انضم الضيف! ✓",
+    "new_chat_fab": "محادثة جديدة",
+    "invite_link_label": "رابط الدعوة",
+    "use_custom_password": "استخدام رمز مخصص (اختياري)"
   },
   "common": {
     "go_back": "الرجوع",
     "ok": "موافق",
     "cancel": "إلغاء",
     "delete": "حذف"
+  },
+  "shared": {
+    "phone_field": {
+      "select_country": "الدولة",
+      "invalid_length": "أدخل رقم هاتف صحيح",
+      "required": "رقم الهاتف مطلوب"
+    }
   }
 }

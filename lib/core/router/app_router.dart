@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../features/auth/presentation/auth_layout.dart';
 
-import '../../features/home/presentation/home_layout.dart';
+import '../../features/home/presentation/home_screen.dart';
 import '../../shared/services/local_storage_service.dart';
 
 // ─── Route Names ─────────────────────────────────────────────────────────────
@@ -38,6 +38,7 @@ final GoRouter appRouter = GoRouter(
 
   // Redirect logic: enforce registration
   redirect: (BuildContext context, GoRouterState state) {
+    return AppRoutes.home;
     final currentUser = LocalStorageService.instance.currentUser;
     final isRegistered = currentUser != null && currentUser.isRegistered;
 
@@ -60,22 +61,17 @@ final GoRouter appRouter = GoRouter(
     GoRoute(
       path: AppRoutes.home,
       name: 'home',
-      pageBuilder: (context, state) => _fadePage(
-        state: state,
-        child: const HomeLayout(),
-      ),
+      pageBuilder: (context, state) =>
+          _fadePage(state: state, child: const HomeScreen()),
     ),
 
     // ── Auth Registration ──────────────────────────────────────────────────
     GoRoute(
       path: AppRoutes.auth,
       name: 'auth',
-      pageBuilder: (context, state) => _fadePage(
-        state: state,
-        child: const AuthLayout(),
-      ),
+      pageBuilder: (context, state) =>
+          _fadePage(state: state, child: const AuthLayout()),
     ),
-   
   ],
 
   // ── Error page ─────────────────────────────────────────────────────────────
