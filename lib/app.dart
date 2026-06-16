@@ -37,7 +37,9 @@ class _WaslaAppState extends State<WaslaApp> {
     return MultiBlocProvider(
       providers: [
         BlocProvider(create: (_) => AuthCubit()),
-        BlocProvider(create: (_) => ThemeCubit()),
+        BlocProvider(
+          create: (_) => ThemeCubit(MediaQuery.platformBrightnessOf(context)),
+        ),
       ],
       child: BlocBuilder<ThemeCubit, ThemeMode>(
         builder: (context, themeMode) {

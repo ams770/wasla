@@ -4,9 +4,10 @@ import 'package:get_it/get_it.dart';
 import '../../shared/services/cache_service.dart';
 
 class ThemeCubit extends Cubit<ThemeMode> {
-  ThemeCubit() : super(ThemeMode.light) {
+  ThemeCubit(this._deviceBrightness) : super(ThemeMode.light) {
     _loadTheme();
   }
+  final Brightness _deviceBrightness;
 
   CacheService get _cache => GetIt.instance<CacheService>();
 
@@ -17,6 +18,10 @@ class ThemeCubit extends Cubit<ThemeMode> {
         emit(ThemeMode.dark);
       } else {
         emit(ThemeMode.light);
+      }
+    } else {
+      if (_deviceBrightness == Brightness.dark) {
+        emit(ThemeMode.dark);
       }
     }
   }
