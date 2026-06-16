@@ -38,7 +38,6 @@ final GoRouter appRouter = GoRouter(
 
   // Redirect logic: enforce registration
   redirect: (BuildContext context, GoRouterState state) {
-    return AppRoutes.home;
     final currentUser = LocalStorageService.instance.currentUser;
     final isRegistered = currentUser != null && currentUser.isRegistered;
 
