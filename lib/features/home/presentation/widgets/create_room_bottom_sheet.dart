@@ -107,6 +107,7 @@ class _CreateRoomBottomSheetState extends State<CreateRoomBottomSheet> {
   }
 
   void _onCreatePressed() {
+    FocusScope.of(context).unfocus();
     if (!(_formKey.currentState?.validate() ?? false)) return;
     // Extra guard: if phone access is selected but phone isn't valid, stop here.
     // (PhoneNumberField's own FormField validator will show the error message.)
@@ -216,8 +217,8 @@ class _CreateRoomBottomSheetState extends State<CreateRoomBottomSheet> {
                       inviteLink: _inviteLink!,
                       password: _requirePassword
                           ? (_customPasswordController.text.trim().isNotEmpty
-                              ? _customPasswordController.text.trim()
-                              : _generatedPassword)
+                                ? _customPasswordController.text.trim()
+                                : _generatedPassword)
                           : null,
                       allowedPhone: _accessType == ChatAccessType.phone
                           ? _phoneNumber
@@ -254,7 +255,9 @@ class _SheetHandle extends StatelessWidget {
           height: AppSizes.createRoomHandleHeight,
           decoration: BoxDecoration(
             color: colors.border,
-            borderRadius: BorderRadius.circular(AppSizes.createRoomHandleRadius),
+            borderRadius: BorderRadius.circular(
+              AppSizes.createRoomHandleRadius,
+            ),
           ),
         ),
       ),
