@@ -58,7 +58,15 @@ class AuthBodyPanel extends StatelessWidget {
                 colors: [colors.primary, colors.primaryDim],
               ),
             ),
-            child: child,
+            child: Align(
+              alignment: Alignment.topCenter,
+              child: Container(
+                constraints: const BoxConstraints(
+                  maxWidth: AppConstants.authBodyMaxWidth,
+                ),
+                child: child,
+              ),
+            ),
           ),
         );
       },

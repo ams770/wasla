@@ -17,6 +17,7 @@ abstract final class AppConstants {
   static const double authBodyHeightOtp = 300;
   static const double authBodyHeightProfile = 360;
   static const double authBodyHeightFallback = 260;
+  static const double authBodyMaxWidth = 560;
 
   // ─── Auth behaviour ───────────────────────────────────────────────────────
   static const int otpLength = 6;
