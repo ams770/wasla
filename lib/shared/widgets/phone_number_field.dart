@@ -91,8 +91,10 @@ class _PhoneNumberFieldState extends State<PhoneNumberField> {
     final valid = _controller.text.length == _country.example.length;
     if (valid != _isValid) {
       _isValid = valid;
+      if (valid) FocusScope.of(context).unfocus();
       widget.onValidityChanged?.call(valid);
     }
+
     final full = '+${_country.phoneCode}${_controller.text}';
     widget.onChanged?.call(full);
     setState(() {});
@@ -137,7 +139,8 @@ class _PhoneNumberFieldState extends State<PhoneNumberField> {
     final colors = context.colors;
 
     return FormField<String>(
-      validator: widget.validator ??
+      validator:
+          widget.validator ??
           (value) {
             if (_controller.text.isEmpty) {
               return AppStrings.phoneFieldRequired;
@@ -304,8 +307,8 @@ class _CountryTile extends StatelessWidget {
     final borderColor = hasError
         ? colors.error
         : isFocused
-            ? colors.primary
-            : colors.border;
+        ? colors.primary
+        : colors.border;
     final borderWidth = isFocused
         ? AppSizes.authInputFocusedBorderWidth
         : AppSizes.inputBorderWidth;
