@@ -71,7 +71,35 @@ abstract final class AppStrings {
   static String get homeDaysRemaining => 'home.days_remaining'.tr();
   static String get homeUnlocked => 'home.unlocked'.tr();
   static String get homeHomeTab => 'home.home_tab'.tr();
+  static String get homeRequestsTab => 'home.requests_tab'.tr();
   static String get homeSettingsTab => 'home.settings_tab'.tr();
+
+  // Requests page
+  static String get requestsTitle => 'requests.title'.tr();
+  static String get requestsSearch => 'requests.search'.tr();
+  static String get requestsFilterAll => 'requests.filter_all'.tr();
+  static String get requestsFilterPending => 'requests.filter_pending'.tr();
+  static String get requestsFilterApproved => 'requests.filter_approved'.tr();
+  static String get requestsFilterRejected => 'requests.filter_rejected'.tr();
+  static String get requestsAccept => 'requests.accept'.tr();
+  static String get requestsReject => 'requests.reject'.tr();
+  static String get requestsSender => 'requests.sender'.tr();
+  static String get requestsAllowedPhone => 'requests.allowed_phone'.tr();
+  static String get requestsEmptyTitle => 'requests.empty_title'.tr();
+  static String get requestsEmptySubtitle => 'requests.empty_subtitle'.tr();
+
+  // Settings page
+  static String get settingsTitle => 'settings.title'.tr();
+  static String get settingsThemeMode => 'settings.theme_mode'.tr();
+  static String get settingsLanguage => 'settings.language'.tr();
+  static String get settingsLogout => 'settings.logout'.tr();
+  static String get settingsDarkMode => 'settings.dark_mode'.tr();
+  static String get settingsLightMode => 'settings.light_mode'.tr();
+  static String get settingsSystemMode => 'settings.system_mode'.tr();
+  static String get settingsLanguageEn => 'settings.language_en'.tr();
+  static String get settingsLanguageAr => 'settings.language_ar'.tr();
+  static String get settingsProfileSection => 'settings.profile_section'.tr();
+  static String get settingsAppVersion => 'settings.app_version'.tr();
 
   // \u2500\u2500\u2500 Create Room Bottom Sheet \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
   static String get homeRoomTitleLabel => 'home.room_title_label'.tr();

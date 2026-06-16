@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../features/auth/presentation/auth_layout.dart';
 
-import '../../features/home/presentation/home_screen.dart';
+import '../../features/home/presentation/app_layout.dart';
 import '../../shared/services/local_storage_service.dart';
 
 // ─── Route Names ─────────────────────────────────────────────────────────────
@@ -62,7 +62,7 @@ final GoRouter appRouter = GoRouter(
       path: AppRoutes.home,
       name: 'home',
       pageBuilder: (context, state) =>
-          _fadePage(state: state, child: const HomeScreen()),
+          _fadePage(state: state, child: const AppLayout()),
     ),
 
     // ── Auth Registration ──────────────────────────────────────────────────

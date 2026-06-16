@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/constants/app_constants.dart';
 import '../../../../core/constants/app_strings.dart';
 import '../../../../core/theme/app_sizes.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/utils/password_generator.dart';
 import '../../domain/models/chats.dart';
+import '../cubit/home_cubit.dart';
 import 'create_room_form.dart';
 import 'room_ready_panel.dart';
 
@@ -122,6 +124,21 @@ class _CreateRoomBottomSheetState extends State<CreateRoomBottomSheet> {
       final roomId = PasswordGenerator.generate(
         length: AppConstants.chatRoomIdLength,
       );
+
+      final password = _requirePassword
+          ? (_customPasswordController.text.trim().isNotEmpty
+              ? _customPasswordController.text.trim()
+              : _generatedPassword)
+          : null;
+
+      context.read<HomeCubit>().createRoom(
+            title: _titleController.text.trim(),
+            allowedPhoneNumber:
+                _accessType == ChatAccessType.phone ? _phoneNumber : null,
+            requirePassword: _requirePassword,
+            password: password,
+            roomId: roomId,
+          );
 
       setState(() {
         _isCreating = false;

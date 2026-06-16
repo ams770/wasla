@@ -25,7 +25,7 @@ class HomeRecentsList extends StatelessWidget {
         horizontal: AppSizes.screenHorizontalPadding,
       ),
       itemCount: entries.length,
-      separatorBuilder: (_, __) =>
+      separatorBuilder: (_, _) =>
           const SizedBox(height: AppSizes.listTileSpacing),
       itemBuilder: (context, index) {
         final entry = entries[index];

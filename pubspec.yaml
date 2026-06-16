@@ -24,6 +24,8 @@ dependencies:
   pin_code_fields: ^9.4.0
   country_picker: ^2.0.28
   cached_network_image: ^3.4.1
+  shared_preferences: ^2.5.5
+  get_it: ^9.2.1
 
 dev_dependencies:
   flutter_test:
@@ -42,3 +44,4 @@ flutter:
     - assets/translations/ar-SA.json
     - assets/lookup/lookup.json
     - assets/characters/
+    - assets/images/icons/

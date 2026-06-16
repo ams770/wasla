@@ -118,6 +118,7 @@
     "greeting_welcome": "مرحباً بك،",
     "greeting_subtitle": "كيف يمكننا مساعدتك اليوم؟",
     "home_tab": "المحادثات",
+    "requests_tab": "الطلبات",
     "settings_tab": "الإعدادات",
     "currently_active": "نشطون الآن",
     "recents": "الأخيرة",
@@ -147,5 +148,32 @@
       "invalid_length": "أدخل رقم هاتف صحيح",
       "required": "رقم الهاتف مطلوب"
     }
+  },
+  "requests": {
+    "title": "طلبات الدردشة",
+    "search": "البحث في الطلبات...",
+    "filter_all": "الكل",
+    "filter_pending": "معلقة",
+    "filter_approved": "مقبولة",
+    "filter_rejected": "مرفوضة",
+    "accept": "قبول",
+    "reject": "رفض",
+    "sender": "المرسل",
+    "allowed_phone": "رقم الهاتف المقيد",
+    "empty_title": "لا توجد طلبات",
+    "empty_subtitle": "ليس لديك أي طلبات دردشة واردة تطابق هذا الفلتر."
+  },
+  "settings": {
+    "title": "الإعدادات",
+    "theme_mode": "وضع المظهر",
+    "language": "اللغة",
+    "logout": "تسجيل الخروج",
+    "dark_mode": "وضع مظلم",
+    "light_mode": "وضع مضيء",
+    "system_mode": "وضع النظام",
+    "language_en": "English",
+    "language_ar": "العربية",
+    "profile_section": "الملف الشخصي",
+    "app_version": "الإصدار 1.0.0"
   }
 }

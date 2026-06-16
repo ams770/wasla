@@ -118,6 +118,7 @@
     "greeting_welcome": "Welcome back,",
     "greeting_subtitle": "How can we help you today?",
     "home_tab": "Chats",
+    "requests_tab": "Requests",
     "settings_tab": "Settings",
     "currently_active": "Currently Active",
     "recents": "Recents",
@@ -147,5 +148,32 @@
       "invalid_length": "Enter a valid phone number",
       "required": "Phone number is required"
     }
+  },
+  "requests": {
+    "title": "Chat Requests",
+    "search": "Search requests...",
+    "filter_all": "All",
+    "filter_pending": "Pending",
+    "filter_approved": "Approved",
+    "filter_rejected": "Rejected",
+    "accept": "Accept",
+    "reject": "Reject",
+    "sender": "Sender",
+    "allowed_phone": "Restricted phone",
+    "empty_title": "No Chat Requests",
+    "empty_subtitle": "You don't have any incoming chat requests matching this filter."
+  },
+  "settings": {
+    "title": "Settings",
+    "theme_mode": "Theme Mode",
+    "language": "Language",
+    "logout": "Logout",
+    "dark_mode": "Dark Mode",
+    "light_mode": "Light Mode",
+    "system_mode": "System Mode",
+    "language_en": "English",
+    "language_ar": "العربية",
+    "profile_section": "Profile",
+    "app_version": "Version 1.0.0"
   }
 }
