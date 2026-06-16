@@ -1,0 +1,28 @@
+{
+    "characters": [
+        {
+            "id": 1,
+            "name": "Ethan",
+            "color": "009BE4",
+            "localPath": "assets/characters/1.png"
+        },
+        {
+            "id": 2,
+            "name": "Sofia",
+            "color": "E8DA5A",
+            "localPath": "assets/characters/2.png"
+        },
+        {
+            "id": 3,
+            "name": "Harper",
+            "color": "00DDC5",
+            "localPath": "assets/characters/3.png"
+        },
+        {
+            "id": 4,
+            "name": "Amelia",
+            "color": "EE3A3D",
+            "localPath": "assets/characters/4.png"
+        }
+    ]
+}
