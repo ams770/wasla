@@ -34,6 +34,7 @@ class PhoneNumberField extends StatefulWidget {
     this.initialCountryCode = 'US',
     this.onChanged,
     this.onValidityChanged,
+    this.onDetailsChanged,
     this.validator,
   });
 
@@ -48,6 +49,9 @@ class PhoneNumberField extends StatefulWidget {
 
   /// Called when the phone validity status changes.
   final ValueChanged<bool>? onValidityChanged;
+
+  /// Called on every keystroke (and initially) with the dialCode and local phoneNumber.
+  final void Function(String dialCode, String phoneNumber)? onDetailsChanged;
 
   /// Optional [FormFieldValidator] — wired into a [FormField] so the parent
   /// [Form] can call `validate()` on it.
@@ -72,6 +76,13 @@ class _PhoneNumberFieldState extends State<PhoneNumberField> {
     _country = _resolveDefaultCountry(widget.initialCountryCode);
     _focusNode.addListener(_onFocusChange);
     _controller.addListener(_onTextChange);
+
+    // Notify initial details on next frame
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) {
+        widget.onDetailsChanged?.call('+${_country.phoneCode}', _controller.text);
+      }
+    });
   }
 
   @override
@@ -97,6 +108,7 @@ class _PhoneNumberFieldState extends State<PhoneNumberField> {
 
     final full = '+${_country.phoneCode}${_controller.text}';
     widget.onChanged?.call(full);
+    widget.onDetailsChanged?.call('+${_country.phoneCode}', _controller.text);
     setState(() {});
   }
 
