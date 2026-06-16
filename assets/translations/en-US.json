@@ -175,5 +175,10 @@
     "language_ar": "العربية",
     "profile_section": "Profile",
     "app_version": "Version 1.0.0"
+  },
+  "desktop": {
+    "title": "Wasla for Desktop",
+    "subtitle": "Send secure, ephemeral messages. Create uneditable chat rooms restricted by invite link, passcode, or phone number.",
+    "encryption_notice": "End-to-end encrypted sessions"
   }
 }

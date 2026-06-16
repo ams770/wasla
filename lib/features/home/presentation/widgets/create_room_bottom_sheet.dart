@@ -181,7 +181,7 @@ class _CreateRoomBottomSheetState extends State<CreateRoomBottomSheet> {
 
     return Container(
       constraints: BoxConstraints(
-        maxHeight: MediaQuery.of(context).size.height * 0.9,
+        maxHeight: MediaQuery.of(context).size.height * AppConstants.createRoomHeightFactor,
       ),
       decoration: BoxDecoration(
         color: colors.surface,

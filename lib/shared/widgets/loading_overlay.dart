@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/theme/app_sizes.dart';
 import '../../core/theme/app_theme.dart';
 
 class LoadingOverlay extends StatelessWidget {
@@ -25,14 +26,14 @@ class LoadingOverlay extends StatelessWidget {
             color: colors.overlay,
           ),
           Center(
-            child: Card(
-              elevation: 4,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12),
+            child: Container(
+              decoration: BoxDecoration(
+                color: colors.surface,
+                borderRadius: BorderRadius.circular(AppSizes.radiusMd),
+                boxShadow: AppTheme.cardShadow,
               ),
-              color: colors.surface,
               child: Padding(
-                padding: const EdgeInsets.all(24.0),
+                padding: const EdgeInsets.all(AppSizes.xl2),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [

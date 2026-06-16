@@ -25,9 +25,9 @@ class HomeSearchBar extends StatelessWidget {
           borderRadius: BorderRadius.circular(AppSizes.figmaInputRadius),
           boxShadow: [
             BoxShadow(
-              color: colors.border.withValues(alpha: 0.6),
+              color: colors.border.withValues(alpha: AppSizes.opacitySearchBarShadow),
               blurRadius: AppSizes.sm,
-              offset: const Offset(0, 2),
+              offset: const Offset(AppSizes.zero, AppSizes.xxs),
             ),
           ],
         ),

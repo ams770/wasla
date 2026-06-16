@@ -164,6 +164,52 @@ abstract final class AppSizes {
   static const double createRoomSectionSpacing = 20.0;
   static const double createRoomSuccessIconSize = 72.0;
   static const double createRoomSuccessGlyphSize = 36.0;
+
+  // ─── Adaptive Desktop Layout & Sidebar ─────────────────────────────────────
+  static const double desktopSidebarWidth = 80.0;
+  static const double desktopSidebarItemSize = 64.0;
+  static const double desktopSidebarItemRadius = 16.0;
+  static const double desktopSidebarItemIconSize = 24.0;
+  static const double desktopSidebarItemFontSize = 9.0;
+  static const double desktopSidebarPaddingV = 24.0;
+  static const double desktopSidebarSpacing = 16.0;
+  static const double desktopMasterWidth = 380.0;
+  static const double desktopDetailLogoSize = 120.0;
+  static const double desktopDetailLogoIconSize = 64.0;
+  static const double desktopDetailPaddingH = 48.0;
+  static const double desktopDetailSpacingLg = 24.0;
+  static const double desktopDetailSpacingMd = 12.0;
+  static const double desktopDetailSpacingSm = 6.0;
+  static const double desktopDetailBottomPadding = 32.0;
+
+  // ─── Visual Custom Formatting & Radii ──────────────────────────────────────
+  static const double borderWidthNormal = 1.5;
+  static const double shadowOpacityNormal = 0.35;
+  static const double shadowOpacityLight = 0.25;
+  static const double opacityLighter = 0.08;
+  static const double opacityLight = 0.1;
+  static const double opacityMoreFaded = 0.15;
+  static const double opacitySearchBarShadow = 0.6;
+  static const double opacityPasswordBorder = 0.3;
+  static const double opacitySkeletonDark = 0.12;
+  static const double buttonMinHeightSm = 38.0;
+  static const double buttonMinWidthSm = 100.0;
+  static const double buttonPaddingSm = 12.0;
+  static const double fontSizeLabelMicro = 10.0;
+  static const double fontSizeLabelNano = 9.0;
+  static const double iconSizeMini = 16.0;
+  static const double iconSizeMicro = 14.0;
+  static const double badgePaddingH = 10.0;
+  static const double badgePaddingV = 4.0;
+
+  // ─── Skeleton placeholders ───────────────────────────────────────────────
+  static const double skeletonWidthXs = 48.0;
+  static const double skeletonWidthSm = 80.0;
+  static const double skeletonWidthMd = 120.0;
+  static const double skeletonWidthLg = 180.0;
+  static const double skeletonWidthXl = 240.0;
+  static const double skeletonHeightText = 12.0;
+  static const double skeletonHeightTitle = 16.0;
 }
 
 /// All typography size and weight tokens.

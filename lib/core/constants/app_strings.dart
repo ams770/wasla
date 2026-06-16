@@ -101,6 +101,11 @@ abstract final class AppStrings {
   static String get settingsProfileSection => 'settings.profile_section'.tr();
   static String get settingsAppVersion => 'settings.app_version'.tr();
 
+  // Desktop page
+  static String get desktopTitle => 'desktop.title'.tr();
+  static String get desktopSubtitle => 'desktop.subtitle'.tr();
+  static String get desktopEncryptionNotice => 'desktop.encryption_notice'.tr();
+
   // \u2500\u2500\u2500 Create Room Bottom Sheet \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
   static String get homeRoomTitleLabel => 'home.room_title_label'.tr();
   static String get homeRoomTitlePlaceholder => 'home.room_title_placeholder'.tr();

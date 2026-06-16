@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
+import '../../../core/constants/app_constants.dart';
 import '../../../core/constants/app_strings.dart';
 import '../../../core/theme/app_sizes.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../shared/widgets/app_skeleton.dart';
+import '../../../shared/widgets/search_input_field.dart';
 import 'cubit/chat_requests_cubit.dart';
 import 'cubit/chat_requests_state.dart';
 import 'cubit/home_cubit.dart';
@@ -42,149 +45,140 @@ class _ChatRequestsViewState extends State<ChatRequestsView> {
 
     return Scaffold(
       backgroundColor: colors.scaffoldBackground,
-      appBar: AppBar(
-        backgroundColor: colors.scaffoldBackground,
-        surfaceTintColor: Colors.transparent,
-        title: Text(AppStrings.requestsTitle),
-      ),
-      body: Column(
-        children: [
-          // ── Search field ───────────────────────────────────────────────────
-          Padding(
-            padding: const EdgeInsets.fromLTRB(
-              AppSizes.screenHorizontalPadding,
-              AppSizes.sm,
-              AppSizes.screenHorizontalPadding,
-              AppSizes.sm,
-            ),
-            child: TextField(
-              controller: _searchController,
-              onChanged: (val) {
-                context.read<ChatRequestsCubit>().updateSearchQuery(val);
-              },
-              decoration: InputDecoration(
-                hintText: AppStrings.requestsSearch,
-                prefixIcon: const Icon(Icons.search_rounded),
-                suffixIcon: ValueListenableBuilder<TextEditingValue>(
-                  valueListenable: _searchController,
-                  builder: (context, value, _) {
-                    if (value.text.isEmpty) return const SizedBox.shrink();
-                    return IconButton(
-                      icon: const Icon(Icons.clear_rounded),
-                      onPressed: () {
-                        _searchController.clear();
-                        context.read<ChatRequestsCubit>().updateSearchQuery('');
-                      },
-                    );
-                  },
+      body: BlocBuilder<ChatRequestsCubit, ChatRequestsState>(
+        builder: (context, state) {
+          List<ChatRequestModel> filtered = [];
+          ChatRequestStatus? statusFilter;
+          bool isLoading = false;
+          String errorMessage = '';
+
+          if (state is ChatRequestsLoading || state is ChatRequestsInitial) {
+            isLoading = true;
+          } else if (state is ChatRequestsError) {
+            errorMessage = state.message;
+          } else if (state is ChatRequestsLoaded) {
+            statusFilter = state.statusFilter;
+            filtered = state.requests.where((req) {
+              final matchesQuery = req.roomName
+                      .toLowerCase()
+                      .contains(state.searchQuery.toLowerCase()) ||
+                  req.senderName
+                      .toLowerCase()
+                      .contains(state.searchQuery.toLowerCase());
+              final matchesFilter = state.statusFilter == null ||
+                  req.status == state.statusFilter;
+              return matchesQuery && matchesFilter;
+            }).toList();
+          }
+
+          return CustomScrollView(
+            physics: const BouncingScrollPhysics(),
+            slivers: [
+              // ── Sliver App Bar ───────────────────────────────────────────
+              SliverAppBar(
+                backgroundColor: colors.scaffoldBackground,
+                surfaceTintColor: Colors.transparent,
+                pinned: false,
+                floating: true,
+                snap: true,
+                title: Text(AppStrings.requestsTitle),
+              ),
+
+              // ── Search field ───────────────────────────────────────────────
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(
+                    AppSizes.screenHorizontalPadding,
+                    AppSizes.sm,
+                    AppSizes.screenHorizontalPadding,
+                    AppSizes.sm,
+                  ),
+                  child: SearchInputField(
+                    controller: _searchController,
+                    hintText: AppStrings.requestsSearch,
+                    onChanged: (val) {
+                      context.read<ChatRequestsCubit>().updateSearchQuery(val);
+                    },
+                  ),
                 ),
               ),
-            ),
-          ),
 
-          // ── Filter Chips ───────────────────────────────────────────────────
-          BlocBuilder<ChatRequestsCubit, ChatRequestsState>(
-            buildWhen: (prev, curr) {
-              if (prev is ChatRequestsLoaded && curr is ChatRequestsLoaded) {
-                return prev.statusFilter != curr.statusFilter;
-              }
-              return prev.runtimeType != curr.runtimeType;
-            },
-            builder: (context, state) {
-              if (state is! ChatRequestsLoaded) return const SizedBox.shrink();
-
-              return SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
-                padding: const EdgeInsets.symmetric(
-                  horizontal: AppSizes.screenHorizontalPadding,
-                  vertical: AppSizes.sm,
+              // ── Filter Chips ───────────────────────────────────────────────
+              if (state is ChatRequestsLoaded)
+                SliverToBoxAdapter(
+                  child: SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: AppSizes.screenHorizontalPadding,
+                      vertical: AppSizes.sm,
+                    ),
+                    child: Row(
+                      children: [
+                        _FilterChip(
+                          label: AppStrings.requestsFilterAll,
+                          selected: statusFilter == null,
+                          onTap: () => context
+                              .read<ChatRequestsCubit>()
+                              .updateFilter(null),
+                        ),
+                        const Gap(AppSizes.sm),
+                        _FilterChip(
+                          label: AppStrings.requestsFilterPending,
+                          selected:
+                              statusFilter == ChatRequestStatus.pending,
+                          onTap: () => context
+                              .read<ChatRequestsCubit>()
+                              .updateFilter(ChatRequestStatus.pending),
+                        ),
+                        const Gap(AppSizes.sm),
+                        _FilterChip(
+                          label: AppStrings.requestsFilterApproved,
+                          selected:
+                              statusFilter == ChatRequestStatus.approved,
+                          onTap: () => context
+                              .read<ChatRequestsCubit>()
+                              .updateFilter(ChatRequestStatus.approved),
+                        ),
+                        const Gap(AppSizes.sm),
+                        _FilterChip(
+                          label: AppStrings.requestsFilterRejected,
+                          selected:
+                              statusFilter == ChatRequestStatus.rejected,
+                          onTap: () => context
+                              .read<ChatRequestsCubit>()
+                              .updateFilter(ChatRequestStatus.rejected),
+                        ),
+                      ],
+                    ),
+                  ),
                 ),
-                child: Row(
-                  children: [
-                    _FilterChip(
-                      label: AppStrings.requestsFilterAll,
-                      selected: state.statusFilter == null,
-                      onTap: () => context
-                          .read<ChatRequestsCubit>()
-                          .updateFilter(null),
-                    ),
-                    const Gap(AppSizes.sm),
-                    _FilterChip(
-                      label: AppStrings.requestsFilterPending,
-                      selected:
-                          state.statusFilter == ChatRequestStatus.pending,
-                      onTap: () => context
-                          .read<ChatRequestsCubit>()
-                          .updateFilter(ChatRequestStatus.pending),
-                    ),
-                    const Gap(AppSizes.sm),
-                    _FilterChip(
-                      label: AppStrings.requestsFilterApproved,
-                      selected:
-                          state.statusFilter == ChatRequestStatus.approved,
-                      onTap: () => context
-                          .read<ChatRequestsCubit>()
-                          .updateFilter(ChatRequestStatus.approved),
-                    ),
-                    const Gap(AppSizes.sm),
-                    _FilterChip(
-                      label: AppStrings.requestsFilterRejected,
-                      selected:
-                          state.statusFilter == ChatRequestStatus.rejected,
-                      onTap: () => context
-                          .read<ChatRequestsCubit>()
-                          .updateFilter(ChatRequestStatus.rejected),
-                    ),
-                  ],
-                ),
-              );
-            },
-          ),
 
-          // ── Request list ───────────────────────────────────────────────────
-          Expanded(
-            child: BlocBuilder<ChatRequestsCubit, ChatRequestsState>(
-              builder: (context, state) {
-                if (state is ChatRequestsLoading ||
-                    state is ChatRequestsInitial) {
-                  return const Center(child: CircularProgressIndicator());
-                }
-
-                if (state is ChatRequestsError) {
-                  return Center(
+              // ── Request list / Loading Skeletons ───────────────────────────
+              if (isLoading)
+                const _RequestsSkeletonsList()
+              else if (errorMessage.isNotEmpty)
+                SliverFillRemaining(
+                  hasScrollBody: false,
+                  child: Center(
                     child: Text(
-                      state.message,
+                      errorMessage,
                       style: TextStyle(color: colors.error),
                     ),
-                  );
-                }
-
-                final loaded = state as ChatRequestsLoaded;
-                final filtered = loaded.requests.where((req) {
-                  // Text search filter (room name or sender name)
-                  final matchesQuery = req.roomName
-                          .toLowerCase()
-                          .contains(loaded.searchQuery.toLowerCase()) ||
-                      req.senderName
-                          .toLowerCase()
-                          .contains(loaded.searchQuery.toLowerCase());
-
-                  // Status filter
-                  final matchesFilter = loaded.statusFilter == null ||
-                      req.status == loaded.statusFilter;
-
-                  return matchesQuery && matchesFilter;
-                }).toList();
-
-                if (filtered.isEmpty) {
-                  return Center(
+                  ),
+                )
+              else if (filtered.isEmpty)
+                SliverFillRemaining(
+                  hasScrollBody: false,
+                  child: Center(
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Icon(
                           Icons.inbox_rounded,
                           size: AppSizes.createRoomSuccessIconSize,
-                          color: colors.textSecondary.withValues(alpha: 0.35),
+                          color: colors.textSecondary.withValues(
+                            alpha: AppSizes.shadowOpacityNormal,
+                          ),
                         ),
                         const Gap(AppSizes.sm),
                         Text(
@@ -215,24 +209,141 @@ class _ChatRequestsViewState extends State<ChatRequestsView> {
                         ),
                       ],
                     ),
-                  );
-                }
-
-                return ListView.separated(
+                  ),
+                )
+              else
+                SliverPadding(
                   padding: const EdgeInsets.symmetric(
                     horizontal: AppSizes.screenHorizontalPadding,
                     vertical: AppSizes.screenVerticalPadding,
                   ),
-                  itemCount: filtered.length,
-                  separatorBuilder: (_, _) =>
-                      const Gap(AppSizes.listTileSpacing),
-                  itemBuilder: (context, index) {
-                    final req = filtered[index];
-                    return _RequestCard(request: req);
-                  },
-                );
-              },
-            ),
+                  sliver: SliverList.separated(
+                    itemCount: filtered.length,
+                    separatorBuilder: (_, _) =>
+                        const Gap(AppSizes.listTileSpacing),
+                    itemBuilder: (context, index) {
+                      final req = filtered[index];
+                      return _RequestCard(request: req);
+                    },
+                  ),
+                ),
+
+              // ── Bottom padding (clear of nav bar) ──────────────────────────
+              SliverSafeArea(
+                sliver: const SliverToBoxAdapter(
+                  child: SizedBox(height: AppSizes.xl4),
+                ),
+              ),
+            ],
+          );
+        },
+      ),
+    );
+  }
+}
+
+class _RequestsSkeletonsList extends StatelessWidget {
+  const _RequestsSkeletonsList();
+
+  @override
+  Widget build(BuildContext context) {
+    return SliverPadding(
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSizes.screenHorizontalPadding,
+        vertical: AppSizes.screenVerticalPadding,
+      ),
+      sliver: SliverList.separated(
+        itemCount: 3,
+        separatorBuilder: (_, _) => const Gap(AppSizes.listTileSpacing),
+        itemBuilder: (context, index) => const _RequestCardSkeleton(),
+      ),
+    );
+  }
+}
+
+class _RequestCardSkeleton extends StatelessWidget {
+  const _RequestCardSkeleton();
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    return Container(
+      decoration: BoxDecoration(
+        color: colors.surface,
+        borderRadius: BorderRadius.circular(AppSizes.homeChatTileRadius),
+        border: Border.all(
+          color: colors.border,
+          width: AppSizes.dividerThickness,
+        ),
+      ),
+      padding: const EdgeInsets.all(AppSizes.internalPaddingLg),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    AppSkeleton(
+                      width: AppSizes.skeletonWidthLg,
+                      height: AppSizes.skeletonHeightTitle,
+                    ),
+                    SizedBox(height: AppSizes.sm),
+                    Row(
+                      children: [
+                        AppSkeleton(
+                          width: AppSizes.skeletonWidthXs,
+                          height: AppSizes.skeletonHeightText,
+                        ),
+                        SizedBox(width: AppSizes.sm),
+                        AppSkeleton(
+                          width: AppSizes.skeletonWidthMd,
+                          height: AppSizes.skeletonHeightText,
+                        ),
+                      ],
+                    ),
+                    SizedBox(height: AppSizes.xs),
+                    Row(
+                      children: [
+                        AppSkeleton(
+                          width: AppSizes.skeletonWidthXs,
+                          height: AppSizes.skeletonHeightText,
+                        ),
+                        SizedBox(width: AppSizes.sm),
+                        AppSkeleton(
+                          width: AppSizes.skeletonWidthLg,
+                          height: AppSizes.skeletonHeightText,
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+              AppSkeleton(
+                width: AppSizes.skeletonWidthSm,
+                height: AppSizes.skeletonHeightTitle,
+              ),
+            ],
+          ),
+          const SizedBox(height: AppSizes.md),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+              AppSkeleton(
+                width: AppSizes.buttonMinWidthSm,
+                height: AppSizes.buttonMinHeightSm,
+                borderRadius: AppSizes.radiusButton,
+              ),
+              const SizedBox(width: AppSizes.sm),
+              AppSkeleton(
+                width: AppSizes.buttonMinWidthSm,
+                height: AppSizes.buttonMinHeightSm,
+                borderRadius: AppSizes.radiusButton,
+              ),
+            ],
           ),
         ],
       ),
@@ -258,7 +369,9 @@ class _FilterChip extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: AnimatedContainer(
-        duration: const Duration(milliseconds: 240),
+        duration: const Duration(
+          milliseconds: AppConstants.authBackButtonFadeDurationMs,
+        ),
         curve: Curves.easeInOut,
         padding: const EdgeInsets.symmetric(
           horizontal: AppSizes.internalPaddingLg,
@@ -269,14 +382,16 @@ class _FilterChip extends StatelessWidget {
           borderRadius: BorderRadius.circular(AppSizes.radiusChip),
           border: Border.all(
             color: selected ? colors.primary : colors.border,
-            width: 1.5,
+            width: AppSizes.borderWidthNormal,
           ),
           boxShadow: selected
               ? [
                   BoxShadow(
-                    color: colors.primary.withValues(alpha: 0.25),
+                    color: colors.primary.withValues(
+                      alpha: AppSizes.shadowOpacityLight,
+                    ),
                     blurRadius: AppSizes.sm,
-                    offset: const Offset(0, AppSizes.xxs),
+                    offset: const Offset(AppSizes.zero, AppSizes.xxs),
                   )
                 ]
               : [],
@@ -315,9 +430,11 @@ class _RequestCard extends StatelessWidget {
         ),
         boxShadow: [
           BoxShadow(
-            color: colors.border.withValues(alpha: 0.35),
+            color: colors.border.withValues(
+              alpha: AppSizes.shadowOpacityNormal,
+            ),
             blurRadius: AppSizes.sm,
-            offset: const Offset(0, AppSizes.xxs),
+            offset: const Offset(AppSizes.zero, AppSizes.xxs),
           ),
         ],
       ),
@@ -335,10 +452,11 @@ class _RequestCard extends StatelessWidget {
                     children: [
                       Text(
                         request.roomName,
-                        style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                              fontWeight: AppTypography.bold,
-                              color: colors.textPrimary,
-                            ),
+                        style:
+                            Theme.of(context).textTheme.titleMedium?.copyWith(
+                                  fontWeight: AppTypography.bold,
+                                  color: colors.textPrimary,
+                                ),
                       ),
                       const Gap(AppSizes.xxs),
                       Row(
@@ -391,10 +509,18 @@ class _RequestCard extends StatelessWidget {
                     style: OutlinedButton.styleFrom(
                       foregroundColor: colors.error,
                       side: BorderSide(color: colors.error),
-                      minimumSize: const Size(100, 38),
-                      padding: const EdgeInsets.symmetric(horizontal: 12),
+                      minimumSize: const Size(
+                        AppSizes.buttonMinWidthSm,
+                        AppSizes.buttonMinHeightSm,
+                      ),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AppSizes.buttonPaddingSm,
+                      ),
                     ),
-                    icon: const Icon(Icons.close_rounded, size: 16),
+                    icon: const Icon(
+                      Icons.close_rounded,
+                      size: AppSizes.iconSizeMini,
+                    ),
                     label: Text(AppStrings.requestsReject),
                     onPressed: () => requestsCubit.rejectRequest(request.id),
                   ),
@@ -403,10 +529,18 @@ class _RequestCard extends StatelessWidget {
                     style: ElevatedButton.styleFrom(
                       backgroundColor: colors.success,
                       foregroundColor: Colors.white,
-                      minimumSize: const Size(100, 38),
-                      padding: const EdgeInsets.symmetric(horizontal: 12),
+                      minimumSize: const Size(
+                        AppSizes.buttonMinWidthSm,
+                        AppSizes.buttonMinHeightSm,
+                      ),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AppSizes.buttonPaddingSm,
+                      ),
                     ),
-                    icon: const Icon(Icons.check_rounded, size: 16),
+                    icon: const Icon(
+                      Icons.check_rounded,
+                      size: AppSizes.iconSizeMini,
+                    ),
                     label: Text(AppStrings.requestsAccept),
                     onPressed: () =>
                         requestsCubit.acceptRequest(request.id, homeCubit),
@@ -435,24 +569,33 @@ class _StatusBadge extends StatelessWidget {
 
     switch (status) {
       case ChatRequestStatus.pending:
-        bgColor = colors.warning.withValues(alpha: 0.15);
+        bgColor = colors.warning.withValues(
+          alpha: AppSizes.opacityMoreFaded,
+        );
         textColor = colors.warning;
         label = AppStrings.requestsFilterPending;
         break;
       case ChatRequestStatus.approved:
-        bgColor = colors.success.withValues(alpha: 0.15);
+        bgColor = colors.success.withValues(
+          alpha: AppSizes.opacityMoreFaded,
+        );
         textColor = colors.success;
         label = AppStrings.requestsFilterApproved;
         break;
       case ChatRequestStatus.rejected:
-        bgColor = colors.error.withValues(alpha: 0.15);
+        bgColor = colors.error.withValues(
+          alpha: AppSizes.opacityMoreFaded,
+        );
         textColor = colors.error;
         label = AppStrings.requestsFilterRejected;
         break;
     }
 
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSizes.badgePaddingH,
+        vertical: AppSizes.badgePaddingV,
+      ),
       decoration: BoxDecoration(
         color: bgColor,
         borderRadius: BorderRadius.circular(AppSizes.radiusChip),

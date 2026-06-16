@@ -76,7 +76,7 @@ abstract final class AppColors {
   static const AppColorScheme dark = AppColorScheme(
     scaffoldBackground: bgScaffoldDark,
     surface: surfaceDark,
-    surfaceInput: surfaceLight,
+    surfaceInput: surfaceDark,
     primary: primary,
     primaryDim: primaryDark,
     primarySubtle: Color(0x1F006FFD),

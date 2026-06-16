@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/theme/app_sizes.dart';
 import '../../core/theme/app_theme.dart';
 
 class AppSkeleton extends StatefulWidget {
@@ -6,7 +7,7 @@ class AppSkeleton extends StatefulWidget {
     super.key,
     this.width,
     this.height,
-    this.borderRadius = 8.0,
+    this.borderRadius = AppSizes.sm,
     this.shape = BoxShape.rectangle,
   });
 
@@ -32,7 +33,10 @@ class _AppSkeletonState extends State<AppSkeleton>
       duration: const Duration(milliseconds: 1000),
     );
 
-    _opacityAnimation = Tween<double>(begin: 0.35, end: 0.75).animate(
+    _opacityAnimation = Tween<double>(
+      begin: AppSizes.shadowOpacityNormal,
+      end: AppSizes.opacityDimmed,
+    ).animate(
       CurvedAnimation(
         parent: _controller,
         curve: Curves.easeInOut,
@@ -54,8 +58,8 @@ class _AppSkeletonState extends State<AppSkeleton>
 
     // Use a neutral tinted grey color that looks beautiful in light & dark themes
     final baseColor = context.isDark
-        ? colors.surfaceInput.withOpacity(0.12)
-        : colors.textPrimary.withOpacity(0.08);
+        ? colors.surfaceInput.withValues(alpha: AppSizes.opacitySkeletonDark)
+        : colors.textPrimary.withValues(alpha: AppSizes.opacityLighter);
 
     return FadeTransition(
       opacity: _opacityAnimation,

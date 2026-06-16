@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
+import '../../../../core/constants/app_constants.dart';
 import '../../../../core/constants/app_strings.dart';
 import '../../../../core/theme/app_sizes.dart';
 import '../../../../core/theme/app_theme.dart';
@@ -51,7 +52,7 @@ class RoomReadyPanel extends StatelessWidget {
                 color: colors.primarySubtle,
                 shape: BoxShape.circle,
                 border: Border.all(
-                  color: colors.primary.withValues(alpha: 0.25),
+                  color: colors.primary.withValues(alpha: AppSizes.shadowOpacityLight),
                   width: AppSizes.homeSelectedBorderWidth,
                 ),
               ),
@@ -255,7 +256,10 @@ class _StatusPillState extends State<_StatusPill>
       duration: const Duration(milliseconds: 850),
     )..repeat(reverse: true);
 
-    _scale = Tween<double>(begin: 0.75, end: 1.25).animate(
+    _scale = Tween<double>(
+      begin: AppConstants.heartbeatScaleBegin,
+      end: AppConstants.heartbeatScaleEnd,
+    ).animate(
       CurvedAnimation(parent: _ctrl, curve: Curves.easeInOut),
     );
   }
@@ -275,9 +279,9 @@ class _StatusPillState extends State<_StatusPill>
         vertical: AppSizes.sm,
       ),
       decoration: BoxDecoration(
-        color: colors.warning.withValues(alpha: 0.1),
+        color: colors.warning.withValues(alpha: AppSizes.opacityLight),
         borderRadius: BorderRadius.circular(AppSizes.radiusFull),
-        border: Border.all(color: colors.warning.withValues(alpha: 0.35)),
+        border: Border.all(color: colors.warning.withValues(alpha: AppSizes.shadowOpacityNormal)),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,

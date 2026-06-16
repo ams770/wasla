@@ -39,9 +39,9 @@ class HomeChatTile extends StatelessWidget {
           ),
           boxShadow: [
             BoxShadow(
-              color: colors.border.withValues(alpha: 0.35),
+              color: colors.border.withValues(alpha: AppSizes.shadowOpacityNormal),
               blurRadius: AppSizes.sm,
-              offset: const Offset(0, AppSizes.xxs),
+              offset: const Offset(AppSizes.zero, AppSizes.xxs),
             ),
           ],
         ),
@@ -189,11 +189,11 @@ class _FallbackAvatar extends StatelessWidget {
       ),
       alignment: Alignment.center,
       child: Text(
-        name.isNotEmpty ? name[0].toUpperCase() : '?',
+        name.isNotEmpty ? name[AppSizes.zero.toInt()].toUpperCase() : '?',
         style: TextStyle(
           color: colors.primary,
           fontWeight: FontWeight.bold,
-          fontSize: size * 0.4,
+          fontSize: size * AppSizes.opacityFaded,
         ),
       ),
     );

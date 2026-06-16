@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../../core/constants/app_constants.dart';
 import '../../../core/constants/app_strings.dart';
 import '../../../core/theme/app_sizes.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../shared/widgets/app_skeleton.dart';
 import 'cubit/home_cubit.dart';
 import 'cubit/home_state.dart';
 import 'widgets/create_room_bottom_sheet.dart';
@@ -21,90 +23,170 @@ class HomeScreen extends StatelessWidget {
   }
 }
 
-class HomeView extends StatelessWidget {
+class HomeView extends StatefulWidget {
   const HomeView({super.key});
 
+  @override
+  State<HomeView> createState() => _HomeViewState();
+}
+
+class _HomeViewState extends State<HomeView> {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
 
     return Scaffold(
       backgroundColor: colors.scaffoldBackground,
-      floatingActionButton: _NewChatFab(
-        onTap: () => _showCreateRoomSheet(context),
-      ),
       body: BlocBuilder<HomeCubit, HomeState>(
         builder: (context, state) {
-          return state.when(
-            initial: () => const Center(
-              child: CircularProgressIndicator(),
-            ),
-            loading: () => const Center(
-              child: CircularProgressIndicator(),
-            ),
-            error: (message) => Center(
-              child: Text(
-                message,
-                style: TextStyle(color: colors.error),
-              ),
-            ),
-            loaded: (recentChats) {
-              return CustomScrollView(
-                physics: const BouncingScrollPhysics(),
-                slivers: [
-                  // ── Large title app bar ─────────────────────────────────────────
-                  SliverAppBar(
-                    backgroundColor: colors.scaffoldBackground,
-                    surfaceTintColor: Colors.transparent,
-                    pinned: false,
-                    floating: true,
-                    title: Text(AppStrings.homeMessagesTitle),
-                    snap: true,
-                    actions: [
-                      Padding(
-                        padding: const EdgeInsets.only(
-                          right: AppSizes.screenHorizontalPadding,
-                        ),
-                        child: _TuneIconButton(
-                          onTap: () {
-                            /* future: filter sheet */
-                          },
-                        ),
-                      ),
-                    ],
-                  ),
+          final isLoading = state is HomeInitial || state is HomeLoading;
+          final isError = state is HomeError;
+          final errorMessage = state is HomeError ? state.message : '';
+          final recentChats = state is HomeLoaded ? state.recentChats : [];
 
-                  // ── Recents list ───────────────────────────────────────────────
-                  SliverPadding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: AppSizes.screenHorizontalPadding,
-                      vertical: AppSizes.screenVerticalPadding,
+          return CustomScrollView(
+            physics: const BouncingScrollPhysics(),
+            slivers: [
+              // ── Large title app bar ─────────────────────────────────────────
+              SliverAppBar(
+                backgroundColor: colors.scaffoldBackground,
+                surfaceTintColor: Colors.transparent,
+                pinned: false,
+                floating: true,
+                title: Text(AppStrings.homeMessagesTitle),
+                snap: true,
+                actions: [
+                  Padding(
+                    padding: const EdgeInsets.only(
+                      right: AppSizes.screenHorizontalPadding,
                     ),
-                    sliver: SliverList.separated(
-                      itemCount: recentChats.length,
-                      separatorBuilder: (_, _) =>
-                          const SizedBox(height: AppSizes.listTileSpacing),
-                      itemBuilder: (context, index) {
-                        final entry = recentChats[index];
-                        return HomeChatTile(
-                          entry: entry,
-                          onTap: () {
-                            /* future: open chat room */
-                          },
-                        );
-                      },
+                    child: _TuneIconButton(
+                      onTap: () => _showCreateRoomSheet(context),
                     ),
-                  ),
-
-                  // ── Bottom padding (clear of nav bar) ──────────────────────────
-                  const SliverToBoxAdapter(
-                    child: SizedBox(height: AppSizes.xl6),
                   ),
                 ],
-              );
-            },
+              ),
+
+              // ── Recents list or Loading Skeletons ────────────────────────────
+              if (isLoading)
+                const _HomeSkeletonsList()
+              else if (isError)
+                SliverFillRemaining(
+                  hasScrollBody: false,
+                  child: Center(
+                    child: Text(errorMessage, style: TextStyle(color: colors.error)),
+                  ),
+                )
+              else
+                SliverPadding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppSizes.screenHorizontalPadding,
+                    vertical: AppSizes.screenVerticalPadding,
+                  ),
+                  sliver: SliverList.separated(
+                    itemCount: recentChats.length,
+                    separatorBuilder: (_, _) =>
+                        const SizedBox(height: AppSizes.listTileSpacing),
+                    itemBuilder: (context, index) {
+                      final entry = recentChats[index];
+                      return HomeChatTile(
+                        entry: entry,
+                        onTap: () {
+                          /* future: open chat room */
+                        },
+                      );
+                    },
+                  ),
+                ),
+
+              // ── Bottom padding (clear of nav bar) ──────────────────────────
+              SliverSafeArea(
+                sliver: const SliverToBoxAdapter(
+                  child: SizedBox(height: AppSizes.xl4),
+                ),
+              ),
+            ],
           );
         },
+      ),
+    );
+  }
+}
+
+class _HomeSkeletonsList extends StatelessWidget {
+  const _HomeSkeletonsList();
+
+  @override
+  Widget build(BuildContext context) {
+    return SliverPadding(
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSizes.screenHorizontalPadding,
+        vertical: AppSizes.screenVerticalPadding,
+      ),
+      sliver: SliverList.separated(
+        itemCount: 5,
+        separatorBuilder: (_, _) =>
+            const SizedBox(height: AppSizes.listTileSpacing),
+        itemBuilder: (context, index) => const _ChatTileSkeleton(),
+      ),
+    );
+  }
+}
+
+class _ChatTileSkeleton extends StatelessWidget {
+  const _ChatTileSkeleton();
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    return Container(
+      decoration: BoxDecoration(
+        color: colors.surface,
+        borderRadius: BorderRadius.circular(AppSizes.homeChatTileRadius),
+        border: Border.all(
+          color: colors.border,
+          width: AppSizes.dividerThickness,
+        ),
+      ),
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSizes.internalPaddingLg,
+        vertical: AppSizes.internalPaddingSm,
+      ),
+      child: const Row(
+        children: [
+          AppSkeleton(
+            width: AppSizes.homeChatTileAvatarSize,
+            height: AppSizes.homeChatTileAvatarSize,
+            shape: BoxShape.circle,
+          ),
+          SizedBox(width: AppSizes.internalPaddingLg),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    AppSkeleton(
+                      width: AppSizes.skeletonWidthMd,
+                      height: AppSizes.skeletonHeightTitle,
+                    ),
+                    AppSkeleton(
+                      width: AppSizes.skeletonWidthXs,
+                      height: AppSizes.skeletonHeightText,
+                    ),
+                  ],
+                ),
+                SizedBox(height: AppSizes.xs),
+                AppSkeleton(
+                  width: AppSizes.skeletonWidthLg,
+                  height: AppSizes.skeletonHeightText,
+                ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -126,55 +208,6 @@ void _showCreateRoomSheet(BuildContext context) {
   );
 }
 
-class _NewChatFab extends StatelessWidget {
-  const _NewChatFab({required this.onTap});
-
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        height: AppSizes.floatNavHeight * 0.65,
-        padding: const EdgeInsets.symmetric(
-          horizontal: AppSizes.internalPaddingLg,
-        ),
-        decoration: BoxDecoration(
-          color: colors.primary,
-          borderRadius: BorderRadius.circular(AppSizes.radiusFull),
-          boxShadow: [
-            BoxShadow(
-              color: colors.primary.withValues(alpha: 0.35),
-              blurRadius: AppSizes.floatNavShadowBlur,
-              offset: const Offset(0, AppSizes.xs),
-            ),
-          ],
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(
-              Icons.add_rounded,
-              color: colors.textOnPrimary,
-              size: AppSizes.iconDefault,
-            ),
-            const SizedBox(width: AppSizes.xs),
-            Text(
-              AppStrings.homeNewChatFab,
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: colors.textOnPrimary,
-                    fontWeight: AppTypography.semiBold,
-                  ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
 class _TuneIconButton extends StatelessWidget {
   const _TuneIconButton({required this.onTap});
 
@@ -186,16 +219,16 @@ class _TuneIconButton extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        width: AppSizes.floatNavHeight * 0.55,
-        height: AppSizes.floatNavHeight * 0.55,
+        width: AppSizes.floatNavHeight * AppConstants.homeFABScale,
+        height: AppSizes.floatNavHeight * AppConstants.homeFABScale,
         decoration: BoxDecoration(
-          color: colors.surface,
+          color: colors.primary,
           borderRadius: BorderRadius.circular(AppSizes.radiusIconContainer),
           border: Border.all(color: colors.border),
         ),
         child: Icon(
-          Icons.tune_rounded,
-          color: colors.textPrimary,
+          Icons.add,
+          color: colors.onPrimary,
           size: AppSizes.sizeTuneIcon,
         ),
       ),

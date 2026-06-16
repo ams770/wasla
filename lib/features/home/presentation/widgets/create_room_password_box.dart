@@ -41,7 +41,7 @@ class CreateRoomPasswordBox extends StatelessWidget {
           decoration: BoxDecoration(
             color: colors.primarySubtle,
             borderRadius: BorderRadius.circular(AppSizes.createRoomPasswordBoxRadius),
-            border: Border.all(color: colors.primary.withValues(alpha: 0.3)),
+            border: Border.all(color: colors.primary.withValues(alpha: AppSizes.opacityPasswordBorder)),
           ),
           child: Row(
             children: [

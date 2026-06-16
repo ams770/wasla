@@ -1,4 +1,3 @@
-import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
@@ -33,9 +32,9 @@ class SettingsScreen extends StatelessWidget {
       ),
       boxShadow: [
         BoxShadow(
-          color: colors.border.withValues(alpha: 0.35),
+          color: colors.border.withValues(alpha: AppSizes.shadowOpacityNormal),
           blurRadius: AppSizes.sm,
-          offset: const Offset(0, AppSizes.xxs),
+          offset: const Offset(AppSizes.zero, AppSizes.xxs),
         ),
       ],
     );
@@ -47,7 +46,7 @@ class SettingsScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: colors.scaffoldBackground,
       appBar: AppBar(
-        backgroundColor: colors.scaffoldBackground,
+        // backgroundColor: colors.scaffoldBackground,
         surfaceTintColor: Colors.transparent,
         title: Text(AppStrings.settingsTitle),
       ),
@@ -70,16 +69,20 @@ class SettingsScreen extends StatelessWidget {
                         )
                       else
                         CircleAvatar(
-                          radius: AppSizes.homeActiveAvatarSize / 2,
+                          radius: AppSizes.homeActiveAvatarSize / AppSizes.xxs,
                           backgroundColor: colors.primarySubtle,
                           child: Text(
                             currentUser.displayName.isNotEmpty
-                                ? currentUser.displayName[0].toUpperCase()
+                                ? currentUser.displayName[AppSizes.zero.toInt()]
+                                      .toUpperCase()
                                 : '?',
                             style: TextStyle(
                               color: colors.primary,
                               fontWeight: FontWeight.bold,
-                              fontSize: AppSizes.homeActiveAvatarSize * 0.4,
+                              fontSize:
+                                  AppSizes.homeActiveAvatarSize *
+                                  AppSizes.activeAvatarRingBorder /
+                                  AppSizes.floatNavActiveDotSize,
                             ),
                           ),
                         ),
@@ -90,9 +93,7 @@ class SettingsScreen extends StatelessWidget {
                           children: [
                             Text(
                               currentUser.displayName,
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .titleLarge
+                              style: Theme.of(context).textTheme.titleLarge
                                   ?.copyWith(
                                     fontWeight: AppTypography.bold,
                                     color: colors.textPrimary,
@@ -101,12 +102,8 @@ class SettingsScreen extends StatelessWidget {
                             const Gap(AppSizes.xxs),
                             Text(
                               currentUser.phoneNumber,
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .bodySmall
-                                  ?.copyWith(
-                                    color: colors.textSecondary,
-                                  ),
+                              style: Theme.of(context).textTheme.bodySmall
+                                  ?.copyWith(color: colors.textSecondary),
                             ),
                           ],
                         ),
@@ -118,67 +115,42 @@ class SettingsScreen extends StatelessWidget {
               const Gap(AppSizes.sectionVerticalSpacing),
             ],
 
-            // ── Settings options ──────────────────────────────────────────────
             Container(
               decoration: boxDecoration,
-              child: Column(
-                children: [
-                  // Theme Mode Selector
-                  BlocBuilder<ThemeCubit, ThemeMode>(
-                    builder: (context, mode) {
-                      final isDark = mode == ThemeMode.dark;
-                      return ListTile(
-                        tileColor: Colors.transparent,
-                        shape: listTileShape,
-                        leading: Icon(
-                          isDark ? Icons.dark_mode_rounded : Icons.light_mode_rounded,
-                          color: colors.primary,
-                        ),
-                        title: Text(AppStrings.settingsThemeMode),
-                        trailing: Switch.adaptive(
-                          value: isDark,
-                          activeTrackColor: colors.primary,
-                          onChanged: (val) {
-                            context.read<ThemeCubit>().toggleTheme(val);
-                          },
-                        ),
-                      );
-                    },
-                  ),
-                  const Divider(),
-
-                  // Language selector
-                  ListTile(
-                    tileColor: Colors.transparent,
-                    shape: listTileShape,
-                    leading: Icon(
-                      Icons.translate_rounded,
-                      color: colors.primary,
+              child: Material(
+                color: Colors.transparent,
+                clipBehavior: Clip.antiAlias,
+                borderRadius: BorderRadius.circular(
+                  AppSizes.homeChatTileRadius,
+                ),
+                child: Column(
+                  children: [
+                    // Theme Mode Selector
+                    BlocBuilder<ThemeCubit, ThemeMode>(
+                      builder: (context, mode) {
+                        final isDark = mode == ThemeMode.dark;
+                        return ListTile(
+                          tileColor: Colors.transparent,
+                          shape: listTileShape,
+                          leading: Icon(
+                            isDark
+                                ? Icons.dark_mode_rounded
+                                : Icons.light_mode_rounded,
+                            color: colors.primary,
+                          ),
+                          title: Text(AppStrings.settingsThemeMode),
+                          trailing: Switch.adaptive(
+                            value: isDark,
+                            activeTrackColor: colors.primary,
+                            onChanged: (val) {
+                              context.read<ThemeCubit>().toggleTheme(val);
+                            },
+                          ),
+                        );
+                      },
                     ),
-                    title: Text(AppStrings.settingsLanguage),
-                    trailing: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(
-                          EasyLocalization.of(context)?.locale.languageCode == 'ar'
-                              ? AppStrings.settingsLanguageAr
-                              : AppStrings.settingsLanguageEn,
-                          style: Theme.of(context)
-                              .textTheme
-                              .bodyMedium
-                              ?.copyWith(color: colors.textSecondary),
-                        ),
-                        const Gap(AppSizes.xs),
-                        Icon(
-                          Icons.arrow_forward_ios_rounded,
-                          size: 14,
-                          color: colors.textHint,
-                        ),
-                      ],
-                    ),
-                    onTap: () => _showLanguagePicker(context),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
             const Gap(AppSizes.sectionVerticalSpacing),
@@ -186,23 +158,27 @@ class SettingsScreen extends StatelessWidget {
             // ── Logout ───────────────────────────────────────────────────────
             Container(
               decoration: boxDecoration,
-              child: ListTile(
-                tileColor: Colors.transparent,
-                shape: listTileShape,
-                leading: const Icon(
-                  Icons.logout_rounded,
-                  color: Colors.redAccent,
+              child: Material(
+                color: Colors.transparent,
+                clipBehavior: Clip.antiAlias,
+                borderRadius: BorderRadius.circular(
+                  AppSizes.homeChatTileRadius,
                 ),
-                title: Text(
-                  AppStrings.settingsLogout,
-                  style: const TextStyle(
-                    color: Colors.redAccent,
-                    fontWeight: AppTypography.medium,
+                child: ListTile(
+                  tileColor: Colors.transparent,
+                  shape: listTileShape,
+                  leading: Icon(Icons.logout_rounded, color: colors.error),
+                  title: Text(
+                    AppStrings.settingsLogout,
+                    style: TextStyle(
+                      color: colors.error,
+                      fontWeight: AppTypography.medium,
+                    ),
                   ),
+                  onTap: () {
+                    context.read<AuthCubit>().logout();
+                  },
                 ),
-                onTap: () {
-                  context.read<AuthCubit>().logout();
-                },
               ),
             ),
             const Gap(AppSizes.xl6),
@@ -210,52 +186,13 @@ class SettingsScreen extends StatelessWidget {
             // App Version
             Text(
               AppStrings.settingsAppVersion,
-              style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                    color: colors.textHint,
-                  ),
+              style: Theme.of(
+                context,
+              ).textTheme.labelSmall?.copyWith(color: colors.textHint),
             ),
           ],
         ),
       ),
-    );
-  }
-
-  void _showLanguagePicker(BuildContext context) {
-    showModalBottomSheet(
-      context: context,
-      backgroundColor: context.colors.surface,
-      builder: (sheetContext) {
-        final colors = context.colors;
-        final currentLocale = EasyLocalization.of(context)?.locale;
-        return SafeArea(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              ListTile(
-                title: Text(AppStrings.settingsLanguageEn),
-                trailing: currentLocale?.languageCode == 'en'
-                    ? Icon(Icons.check_rounded, color: colors.primary)
-                    : null,
-                onTap: () {
-                  context.setLocale(const Locale('en', 'US'));
-                  Navigator.pop(sheetContext);
-                },
-              ),
-              const Divider(),
-              ListTile(
-                title: Text(AppStrings.settingsLanguageAr),
-                trailing: currentLocale?.languageCode == 'ar'
-                    ? Icon(Icons.check_rounded, color: colors.primary)
-                    : null,
-                onTap: () {
-                  context.setLocale(const Locale('ar', 'SA'));
-                  Navigator.pop(sheetContext);
-                },
-              ),
-            ],
-          ),
-        );
-      },
     );
   }
 }

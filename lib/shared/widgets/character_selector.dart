@@ -56,7 +56,7 @@ class _CharacterSelectorState extends State<CharacterSelector> {
           width: AppSizes.authSpinnerSize,
           height: AppSizes.authSpinnerSize,
           child: CircularProgressIndicator(
-            strokeWidth: 2.0,
+            strokeWidth: AppSizes.xxs,
             valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
           ),
         ),

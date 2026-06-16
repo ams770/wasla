@@ -30,4 +30,10 @@ abstract final class AppConstants {
   static const int chatPasswordLength = 8;
   static const int chatRoomIdLength = 12;
   static const String chatDeepLinkBase = 'https://wasla.app/chat/';
+  static const double desktopBreakpoint = 800.0;
+  static const double heartbeatScaleBegin = 0.75;
+  static const double heartbeatScaleEnd = 1.25;
+  static const double createRoomHeightFactor = 0.9;
+  static const double homeFABScale = 0.55;
+  static const int searchDebounceDurationMs = 500;
 }
