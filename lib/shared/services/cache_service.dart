@@ -7,6 +7,10 @@ abstract class CacheService {
   Future<void> saveUser(String userJson);
   String? getUser();
   Future<void> clearUser();
+  Future<void> saveChats(String chatsJson);
+  String? getChats();
+  Future<void> saveDeviceId(String deviceId);
+  String? getDeviceId();
 }
 
 class SharedPreferencesCacheService implements CacheService {
@@ -40,5 +44,25 @@ class SharedPreferencesCacheService implements CacheService {
   @override
   Future<void> clearUser() async {
     await _prefs.remove('current_user');
+  }
+
+  @override
+  Future<void> saveChats(String chatsJson) async {
+    await _prefs.setString('cached_chats', chatsJson);
+  }
+
+  @override
+  String? getChats() {
+    return _prefs.getString('cached_chats');
+  }
+
+  @override
+  Future<void> saveDeviceId(String deviceId) async {
+    await _prefs.setString('device_id', deviceId);
+  }
+
+  @override
+  String? getDeviceId() {
+    return _prefs.getString('device_id');
   }
 }

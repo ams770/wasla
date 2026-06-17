@@ -109,7 +109,7 @@ class _AuthOtpBodyState extends State<AuthOtpBody> {
             _hasError = false;
           }),
           otpSent: (_, __) => setState(() => _isLoading = false),
-          profileSetup: (_, __) => setState(() => _isLoading = false),
+          profileSetup: (_, __, ___) => setState(() => _isLoading = false),
           authenticated: (_) => setState(() => _isLoading = false),
           error: (_, __) => setState(() {
             _isLoading = false;

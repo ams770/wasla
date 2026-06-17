@@ -43,3 +43,16 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Firebase Functions
+/functions/node_modules/
+/functions/.npm-cache/
+/functions/firebase-debug.log
+/functions/firestore-debug.log
+/functions/ui-debug.log
+
+# Firebase configuration and keys
+/lib/firebase_options.dart
+google-services.json
+GoogleService-Info.plist
+

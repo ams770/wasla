@@ -38,10 +38,12 @@ class AuthProfileHeader extends StatelessWidget {
 class AuthProfileBody extends StatefulWidget {
   const AuthProfileBody({
     super.key,
+    required this.uid,
     required this.phoneNumber,
     required this.dialCode,
   });
 
+  final String uid;
   final String phoneNumber;
   final String dialCode;
 
@@ -80,6 +82,7 @@ class _AuthProfileBodyState extends State<AuthProfileBody> {
   Future<void> _submit() async {
     final photoPath = _imagePath ?? _selectedCharacter?.assetPath ?? '';
     await context.read<AuthCubit>().submitProfile(
+          uid: widget.uid,
           displayName: _nameController.text,
           photoPath: photoPath,
           phoneNumber: widget.phoneNumber,
@@ -95,7 +98,7 @@ class _AuthProfileBodyState extends State<AuthProfileBody> {
           initial: () => setState(() => _isLoading = false),
           loading: () => setState(() => _isLoading = true),
           otpSent: (_, __) => setState(() => _isLoading = false),
-          profileSetup: (_, __) => setState(() => _isLoading = false),
+          profileSetup: (_, __, ___) => setState(() => _isLoading = false),
           authenticated: (_) => setState(() => _isLoading = false),
           error: (_, __) => setState(() => _isLoading = false),
         );

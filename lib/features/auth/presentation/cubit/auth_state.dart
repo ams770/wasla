@@ -19,9 +19,11 @@ abstract class AuthState with _$AuthState {
 
   /// OTP verified — user needs to set up profile
   const factory AuthState.profileSetup({
+    required String uid,
     required String phoneNumber,
     required String dialCode,
   }) = AuthProfileSetup;
+
 
   /// Fully authenticated with a persisted user
   const factory AuthState.authenticated({required AppUser user}) =

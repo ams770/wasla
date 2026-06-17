@@ -5,8 +5,11 @@ import 'package:wasla/core/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'core/di/service_locator.dart';
 import 'core/router/app_router.dart';
 import 'core/theme/theme_cubit.dart';
+import 'features/auth/data/repositories/user_repository.dart';
+import 'features/auth/domain/services/phone_auth_service.dart';
 import 'features/auth/presentation/cubit/auth_cubit.dart';
 
 class WaslaApp extends StatefulWidget {
@@ -36,7 +39,13 @@ class _WaslaAppState extends State<WaslaApp> {
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
-        BlocProvider(create: (_) => AuthCubit()),
+        BlocProvider(
+          create: (_) => AuthCubit(
+            phoneAuthService: locator<PhoneAuthService>(),
+            userRepository: locator<UserRepository>(),
+          ),
+        ),
+
         BlocProvider(
           create: (_) => ThemeCubit(MediaQuery.platformBrightnessOf(context)),
         ),

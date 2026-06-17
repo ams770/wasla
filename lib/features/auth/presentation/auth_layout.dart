@@ -59,6 +59,7 @@ class _AuthLayoutState extends State<AuthLayout> {
   // Cached phone + dial so headers can show the masked number
   String _phoneNumber = '';
   String _dialCode = '';
+  String _uid = '';
 
   @override
   void initState() {
@@ -125,7 +126,11 @@ class _AuthLayoutState extends State<AuthLayout> {
       case _Page.otp:
         return AuthOtpBody(phoneNumber: _phoneNumber, dialCode: _dialCode);
       case _Page.profile:
-        return AuthProfileBody(phoneNumber: _phoneNumber, dialCode: _dialCode);
+        return AuthProfileBody(
+          uid: _uid,
+          phoneNumber: _phoneNumber,
+          dialCode: _dialCode,
+        );
       default:
         return const SizedBox.shrink();
     }
@@ -148,7 +153,8 @@ class _AuthLayoutState extends State<AuthLayout> {
             _dialCode = dialCode;
             _goToPage(_Page.otp);
           },
-          profileSetup: (phone, dialCode) {
+          profileSetup: (uid, phone, dialCode) {
+            _uid = uid;
             _phoneNumber = phone;
             _dialCode = dialCode;
             FocusScope.of(context).unfocus();

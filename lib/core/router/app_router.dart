@@ -1,3 +1,4 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../features/auth/presentation/auth_layout.dart';
@@ -39,7 +40,12 @@ final GoRouter appRouter = GoRouter(
   // Redirect logic: enforce registration
   redirect: (BuildContext context, GoRouterState state) {
     final currentUser = LocalStorageService.instance.currentUser;
-    final isRegistered = currentUser != null && currentUser.isRegistered;
+    final firebaseUser = FirebaseAuth.instance.currentUser;
+
+    // Registered = local cache says so, or a live Firebase session exists
+    final isRegistered =
+        (currentUser != null && currentUser.isRegistered) ||
+        firebaseUser != null;
 
     final goingToAuth = state.matchedLocation == AppRoutes.auth;
 

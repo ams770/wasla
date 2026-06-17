@@ -163,6 +163,13 @@ abstract final class AppStrings {
   static const String errInvalidOtp = 'Please enter the full 6-digit code.';
   static const String errEmptyDisplayName = 'Display name cannot be empty.';
 
+  // Firebase phone auth errors
+  static const String errPhoneAuthFailed = 'Phone authentication failed. Please try again.';
+  static const String errOtpInvalid = 'Invalid verification code. Please try again.';
+  static const String errOtpExpired = 'Verification code has expired. Please request a new one.';
+  static const String errNetworkError = 'A network error occurred. Please check your connection.';
+
+
   // Navigation Tabs
   static const String homeTabName = 'Chats';
   static const String settingsTabName = 'Settings';

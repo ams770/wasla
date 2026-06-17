@@ -1,0 +1,67 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper: Is the client authenticated?
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Helper: Is the authenticated user the owner of the document?
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // --- Users Collection Rules ---
+    match /users/{userId} {
+      // Allow read so other users can resolve names, avatars, and phone numbers in chats
+      allow read: if isAuthenticated();
+      // Allow creation during registration
+      allow create: if isOwner(userId);
+      // Users can only update their own profile details
+      allow update: if isOwner(userId);
+      // Users cannot delete their profile documents directly
+      allow delete: if false;
+
+      // --- Private Device Tokens Subcollection ---
+      match /tokens/{deviceId} {
+        // Strictly only the owner of the user profile can read or write device tokens
+        allow read, write: if isOwner(userId);
+      }
+    }
+
+    // --- Chats Collection Rules ---
+    match /chats/{chatId} {
+      // Allow read if user is a member of the chat (members is a map of UIDs to metadata)
+      allow read: if isAuthenticated() && request.auth.uid in resource.data.members;
+      
+      // Chats are created strictly via HTTPS Callable Cloud Functions to enforce count limits
+      allow create: if false;
+      
+      // Only members can update (e.g. for isTyping updates or soft-deleting)
+      allow update: if isAuthenticated() && request.auth.uid in resource.data.members;
+      allow delete: if false; // Room deletion is soft-deleted via status flag
+    }
+
+    // --- Chat Requests Rules ---
+    match /chat_requests/{requestId} {
+      // Queryable if the authenticated user is either the sender OR the target recipient
+      // Note: request.auth.token.phone_number contains the authenticated phone number
+      allow read: if isAuthenticated() && (
+        resource.data.senderId == request.auth.uid || 
+        resource.data.targetPhone == request.auth.token.phone_number ||
+        resource.data.targetPhone == request.auth.phoneNumber
+      );
+      
+      // Anyone authenticated can create a request if they are the sender
+      allow create: if isAuthenticated() && request.resource.data.senderId == request.auth.uid;
+      
+      // Target recipient can accept or reject the request
+      allow update: if isAuthenticated() 
+        && (resource.data.targetPhone == request.auth.token.phone_number || resource.data.targetPhone == request.auth.phoneNumber)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status']);
+        
+      allow delete: if false;
+    }
+  }
+}

@@ -134,13 +134,13 @@ return error(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  loading,TResult Function( String phoneNumber,  String dialCode)?  otpSent,TResult Function( String phoneNumber,  String dialCode)?  profileSetup,TResult Function( AppUser user)?  authenticated,TResult Function( String message,  AuthState previous)?  error,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  loading,TResult Function( String phoneNumber,  String dialCode)?  otpSent,TResult Function( String uid,  String phoneNumber,  String dialCode)?  profileSetup,TResult Function( AppUser user)?  authenticated,TResult Function( String message,  AuthState previous)?  error,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case AuthInitial() when initial != null:
 return initial();case AuthLoading() when loading != null:
 return loading();case AuthOtpSent() when otpSent != null:
 return otpSent(_that.phoneNumber,_that.dialCode);case AuthProfileSetup() when profileSetup != null:
-return profileSetup(_that.phoneNumber,_that.dialCode);case AuthAuthenticated() when authenticated != null:
+return profileSetup(_that.uid,_that.phoneNumber,_that.dialCode);case AuthAuthenticated() when authenticated != null:
 return authenticated(_that.user);case AuthError() when error != null:
 return error(_that.message,_that.previous);case _:
   return orElse();
@@ -160,13 +160,13 @@ return error(_that.message,_that.previous);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  loading,required TResult Function( String phoneNumber,  String dialCode)  otpSent,required TResult Function( String phoneNumber,  String dialCode)  profileSetup,required TResult Function( AppUser user)  authenticated,required TResult Function( String message,  AuthState previous)  error,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  loading,required TResult Function( String phoneNumber,  String dialCode)  otpSent,required TResult Function( String uid,  String phoneNumber,  String dialCode)  profileSetup,required TResult Function( AppUser user)  authenticated,required TResult Function( String message,  AuthState previous)  error,}) {final _that = this;
 switch (_that) {
 case AuthInitial():
 return initial();case AuthLoading():
 return loading();case AuthOtpSent():
 return otpSent(_that.phoneNumber,_that.dialCode);case AuthProfileSetup():
-return profileSetup(_that.phoneNumber,_that.dialCode);case AuthAuthenticated():
+return profileSetup(_that.uid,_that.phoneNumber,_that.dialCode);case AuthAuthenticated():
 return authenticated(_that.user);case AuthError():
 return error(_that.message,_that.previous);case _:
   throw StateError('Unexpected subclass');
@@ -185,13 +185,13 @@ return error(_that.message,_that.previous);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  loading,TResult? Function( String phoneNumber,  String dialCode)?  otpSent,TResult? Function( String phoneNumber,  String dialCode)?  profileSetup,TResult? Function( AppUser user)?  authenticated,TResult? Function( String message,  AuthState previous)?  error,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  loading,TResult? Function( String phoneNumber,  String dialCode)?  otpSent,TResult? Function( String uid,  String phoneNumber,  String dialCode)?  profileSetup,TResult? Function( AppUser user)?  authenticated,TResult? Function( String message,  AuthState previous)?  error,}) {final _that = this;
 switch (_that) {
 case AuthInitial() when initial != null:
 return initial();case AuthLoading() when loading != null:
 return loading();case AuthOtpSent() when otpSent != null:
 return otpSent(_that.phoneNumber,_that.dialCode);case AuthProfileSetup() when profileSetup != null:
-return profileSetup(_that.phoneNumber,_that.dialCode);case AuthAuthenticated() when authenticated != null:
+return profileSetup(_that.uid,_that.phoneNumber,_that.dialCode);case AuthAuthenticated() when authenticated != null:
 return authenticated(_that.user);case AuthError() when error != null:
 return error(_that.message,_that.previous);case _:
   return null;
@@ -337,9 +337,10 @@ as String,
 
 
 class AuthProfileSetup implements AuthState {
-  const AuthProfileSetup({required this.phoneNumber, required this.dialCode});
+  const AuthProfileSetup({required this.uid, required this.phoneNumber, required this.dialCode});
   
 
+ final  String uid;
  final  String phoneNumber;
  final  String dialCode;
 
@@ -353,16 +354,16 @@ $AuthProfileSetupCopyWith<AuthProfileSetup> get copyWith => _$AuthProfileSetupCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AuthProfileSetup&&(identical(other.phoneNumber, phoneNumber) || other.phoneNumber == phoneNumber)&&(identical(other.dialCode, dialCode) || other.dialCode == dialCode));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AuthProfileSetup&&(identical(other.uid, uid) || other.uid == uid)&&(identical(other.phoneNumber, phoneNumber) || other.phoneNumber == phoneNumber)&&(identical(other.dialCode, dialCode) || other.dialCode == dialCode));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,phoneNumber,dialCode);
+int get hashCode => Object.hash(runtimeType,uid,phoneNumber,dialCode);
 
 @override
 String toString() {
-  return 'AuthState.profileSetup(phoneNumber: $phoneNumber, dialCode: $dialCode)';
+  return 'AuthState.profileSetup(uid: $uid, phoneNumber: $phoneNumber, dialCode: $dialCode)';
 }
 
 
@@ -373,7 +374,7 @@ abstract mixin class $AuthProfileSetupCopyWith<$Res> implements $AuthStateCopyWi
   factory $AuthProfileSetupCopyWith(AuthProfileSetup value, $Res Function(AuthProfileSetup) _then) = _$AuthProfileSetupCopyWithImpl;
 @useResult
 $Res call({
- String phoneNumber, String dialCode
+ String uid, String phoneNumber, String dialCode
 });
 
 
@@ -390,9 +391,10 @@ class _$AuthProfileSetupCopyWithImpl<$Res>
 
 /// Create a copy of AuthState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? phoneNumber = null,Object? dialCode = null,}) {
+@pragma('vm:prefer-inline') $Res call({Object? uid = null,Object? phoneNumber = null,Object? dialCode = null,}) {
   return _then(AuthProfileSetup(
-phoneNumber: null == phoneNumber ? _self.phoneNumber : phoneNumber // ignore: cast_nullable_to_non_nullable
+uid: null == uid ? _self.uid : uid // ignore: cast_nullable_to_non_nullable
+as String,phoneNumber: null == phoneNumber ? _self.phoneNumber : phoneNumber // ignore: cast_nullable_to_non_nullable
 as String,dialCode: null == dialCode ? _self.dialCode : dialCode // ignore: cast_nullable_to_non_nullable
 as String,
   ));

@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
@@ -25,6 +27,10 @@ class SettingsScreen extends StatelessWidget {
         ? CharacterLookupService.instance.findCharacter(currentUser.photoUrl)
         : null;
 
+    final hasCustomImage = currentUser != null &&
+        currentUser.photoUrl.isNotEmpty &&
+        File(currentUser.photoUrl).existsSync();
+
     final boxDecoration = BoxDecoration(
       color: colors.surface,
       borderRadius: BorderRadius.circular(AppSizes.homeChatTileRadius),
@@ -48,7 +54,6 @@ class SettingsScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: colors.scaffoldBackground,
       appBar: AppBar(
-        // backgroundColor: colors.scaffoldBackground,
         surfaceTintColor: Colors.transparent,
         title: Text(AppStrings.settingsTitle),
       ),
@@ -64,7 +69,12 @@ class SettingsScreen extends StatelessWidget {
                   padding: const EdgeInsets.all(AppSizes.internalPaddingLg),
                   child: Row(
                     children: [
-                      if (character != null)
+                      if (hasCustomImage)
+                        CircleAvatar(
+                          radius: AppSizes.homeActiveAvatarSize / 2,
+                          backgroundImage: FileImage(File(currentUser.photoUrl)),
+                        )
+                      else if (character != null)
                         CharacterAvatar(
                           character: character,
                           size: AppSizes.homeActiveAvatarSize,
@@ -177,9 +187,11 @@ class SettingsScreen extends StatelessWidget {
                       fontWeight: AppTypography.medium,
                     ),
                   ),
-                  onTap: () {
-                    context.read<AuthCubit>().logout();
-                    context.go(AppRoutes.auth);
+                  onTap: () async {
+                    await context.read<AuthCubit>().logout();
+                    if (context.mounted) {
+                      context.go(AppRoutes.auth);
+                    }
                   },
                 ),
               ),
@@ -199,3 +211,4 @@ class SettingsScreen extends StatelessWidget {
     );
   }
 }
+

@@ -59,7 +59,7 @@ class _AuthPhoneBodyState extends State<AuthPhoneBody> {
           initial: () => setState(() => _isLoading = false),
           loading: () => setState(() => _isLoading = true),
           otpSent: (phone, dialCode) => setState(() => _isLoading = false),
-          profileSetup: (phone, dialCode) => setState(() => _isLoading = false),
+          profileSetup: (uid, phone, dialCode) => setState(() => _isLoading = false),
           authenticated: (user) => setState(() => _isLoading = false),
           error: (message, prev) => setState(() => _isLoading = false),
         );
